@@ -1,0 +1,112 @@
+
+
+You reached the start of the range
+Sep 20, 2025, 10:53 PM
+ 
+[Region: asia-southeast1]
+=========================
+Using Detected Dockerfile
+=========================
+
+context: 5zd5-CHOS
+
+internal
+load build definition from Dockerfile
+0ms
+
+internal
+load metadata for docker.io/library/node:20-alpine
+2s
+
+auth
+library/node:pull token for registry-1.docker.io
+1ms
+
+internal
+load .dockerignore
+1ms
+
+internal
+load build context
+0ms
+
+builder
+FROM docker.io/library/node:20-alpine@sha256:eabac870db94f7342d6c33560d6613f188bbcf4bbe1f4eb47d5e2a08e1a37722
+11ms
+
+builder
+RUN apk add --no-cache curl
+781ms
+OK: 15 MiB in 27 packages
+
+builder
+WORKDIR /app
+38ms
+
+builder
+COPY package*.json ./
+30ms
+
+builder
+RUN npm ci
+27s
+npm notice
+
+production
+RUN npm ci --only=production && npm cache clean --force
+27s
+npm warn using --force Recommended protections disabled.
+
+builder
+COPY . .
+645ms
+
+builder
+RUN npm run build
+11s
+⚡ Done in 11ms
+
+production
+COPY --from=builder /app/dist ./dist
+193ms
+
+production
+COPY --from=builder /app/shared ./shared
+15ms
+
+production
+COPY scripts/migrate-production.js ./scripts/
+12ms
+
+importing to docker
+14s
+
+auth
+sharing credentials for production-asia-southeast1-eqsg3a.railway-registry.com
+1ms
+Build time: 152.91 seconds
+ 
+====================
+Starting Healthcheck
+====================
+
+Path: /api/health
+Retry window: 5m0s
+ 
+Attempt #1 failed with service unavailable. Continuing to retry for 4m59s
+Attempt #2 failed with service unavailable. Continuing to retry for 4m48s
+Attempt #3 failed with service unavailable. Continuing to retry for 4m45s
+Attempt #4 failed with service unavailable. Continuing to retry for 4m41s
+Attempt #5 failed with service unavailable. Continuing to retry for 4m32s
+Attempt #6 failed with service unavailable. Continuing to retry for 4m16s
+Attempt #7 failed with service unavailable. Continuing to retry for 3m45s
+Attempt #8 failed with service unavailable. Continuing to retry for 3m15s
+Attempt #9 failed with service unavailable. Continuing to retry for 2m44s
+Attempt #10 failed with service unavailable. Continuing to retry for 2m14s
+Attempt #11 failed with service unavailable. Continuing to retry for 1m43s
+Attempt #12 failed with service unavailable. Continuing to retry for 1m13s
+Attempt #13 failed with service unavailable. Continuing to retry for 42s
+Attempt #14 failed with service unavailable. Continuing to retry for 12s
+ 
+1/1 replicas never became healthy!
+Healthcheck failed!
